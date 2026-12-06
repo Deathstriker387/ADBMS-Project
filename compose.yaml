@@ -1,0 +1,38 @@
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: university-mongo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+      - ./docker/mongo-init.js:/docker-entrypoint-initdb.d/01-seed.js:ro
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "const d = db.getSiblingDB('university'); if (d.students.countDocuments() === 30000 && d.courses.countDocuments() === 900 && d.enrollments.countDocuments() === 240000 && d.faculty.countDocuments() === 1200) { quit(0); } else { quit(1); }"
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+
+  benchmark:
+    profiles: ["benchmark"]
+    build:
+      context: ./benchmark
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/university
+      RESULTS_CSV: /results/baseline.csv
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      - ./results:/results
+
+volumes:
+  mongo-data:
