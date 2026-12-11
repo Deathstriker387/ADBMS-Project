@@ -1,0 +1,17 @@
+﻿isolating the current primary of rsL: rsl1
+writer started: 60 s of inserts straight to rsl1 with w: majority
+isolated at 08:24:13 UTC for 35 s
+reconnected at 08:24:48 UTC
+[08:24:03.508] T2 writer: run t2-wmajority-20261211-132400, target rsl1:27018, w=majority, 60s
+[08:24:16.319] first error: WTimeoutError: waiting for replication timed out, full error: {'code': 64, 'codeName': 'WriteConcernFailed', 'errmsg': 'waiting for replication timed out', 'errInfo'
+[08:25:03.517] done: 632 acknowledged, 256 failed attempts; last acknowledgement at +60.0s
+ Container university-cluster-tester-run-be685788dd31 Creating 
+ Container university-cluster-tester-run-be685788dd31 Created 
+
+===== T2 RESULT (w:majority) =====
+isolated member              : rsl1:27018
+acknowledged writes          : 632
+survived after reconnect     : 632
+acknowledged but LOST        : 0  (rolled back when the old primary rejoined)
+failed / timed-out attempts  : 256
+primary now                  : rsl1:27018

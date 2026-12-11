@@ -1,0 +1,12 @@
+﻿ Container mongos-m Killing 
+ Container mongos-m Killed 
+killed mongos-m at 08:26:28 UTC
+T4 reader: Q2 through mongodb://mongos-m:27017,mongos-l:27017,mongos-f:27017/university for 40s
+
+===== T4 RESULT =====
+successful reads   : 15830
+failed reads       : 0 {}
+longest pause      : 0.07 s
+reads per second   : 286 406 399 250 387 384 457 427 457 415 419 355 319 370 382 443 453 405 442 427 412 404 411 355 420 402 438 379 395 417 318 410 352 379 398 381 476 404 385 410
+ Container mongos-m Starting 
+ Container mongos-m Started 

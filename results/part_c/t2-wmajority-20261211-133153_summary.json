@@ -1,0 +1,12 @@
+{
+  "test": "T2 network partition",
+  "run_id": "t2-wmajority-20261211-133153",
+  "write_concern": "w:majority",
+  "isolated_member": "rsl1:27018",
+  "acknowledged": 497,
+  "survived_after_reconnect": 497,
+  "acknowledged_but_lost": 0,
+  "failed_attempts": 361,
+  "current_primary": "rsl1:27018",
+  "lost_ids_sample": []
+}

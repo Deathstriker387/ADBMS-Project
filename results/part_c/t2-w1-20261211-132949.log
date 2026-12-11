@@ -1,0 +1,17 @@
+﻿isolating the current primary of rsL: rsl1
+writer started: 60 s of inserts straight to rsl1 with w: 1
+isolated at 08:30:02 UTC for 35 s
+reconnected at 08:30:38 UTC
+[08:29:52.996] T2 writer: run t2-w1-20261211-132949, target rsl1:27018, w=1, 60s
+[08:30:12.737] first error: NotPrimaryError: not primary, full error: {'topologyVersion': {'processId': ObjectId('6b1bb29a8864f5353a650646'), 'counter': 22}, 'ok': 0.0, 'errmsg': 'not primary', '
+[08:30:52.997] done: 1891 acknowledged, 324 failed attempts; last acknowledgement at +60.0s
+ Container university-cluster-tester-run-b81f869058fe Creating 
+ Container university-cluster-tester-run-b81f869058fe Created 
+
+===== T2 RESULT (w:1) =====
+isolated member              : rsl1:27018
+acknowledged writes          : 1891
+survived after reconnect     : 1099
+acknowledged but LOST        : 792  (rolled back when the old primary rejoined)
+failed / timed-out attempts  : 324
+primary now                  : rsl1:27018

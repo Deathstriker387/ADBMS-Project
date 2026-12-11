@@ -1,0 +1,28 @@
+{
+  "test": "T3 concurrency",
+  "run_id": "t3-20261211-132604",
+  "clients": 20,
+  "capacity": 30,
+  "phase_A_without_safeguard": {
+    "think_ms": 5,
+    "clients_told_registered": 9,
+    "registrations_stored": 9,
+    "seat_counter_after": 30,
+    "true_enrolled": 38,
+    "rule_R1_oversold": true
+  },
+  "phase_B_with_safeguard": {
+    "clients_told_registered": 1,
+    "clients_told_full": 19,
+    "errors": [],
+    "registrations_stored": 1,
+    "seat_counter_after": 30,
+    "rule_R1_holds": true
+  },
+  "phase_C_double_enrollment": {
+    "clients_told_registered": 1,
+    "duplicates_rejected": 19,
+    "registrations_stored": 1,
+    "rule_R2_holds": true
+  }
+}

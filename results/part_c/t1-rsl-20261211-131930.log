@@ -1,0 +1,19 @@
+﻿primary of rsL before the test: rsl1
+ Container rsl1 Killing 
+ Container rsl1 Killed 
+killed rsl1 at 08:20:47.758 UTC
+[08:20:33.147] T1 writer started: run t1-rsl-20261211-131930, campus L, 60s, w=majority, retryWrites=true
+[08:21:03.362] first write error: WriteError: Write results unavailable from failing to target a host in the shard rsL :: caused by :: Could not find host matching read preference { mode: "primary" } for se
+[08:21:33.148] writing finished: 5211 acknowledged, 1 failed attempts
+
+===== T1 RESULT =====
+acknowledged writes          : 5211
+documents actually stored    : 5211
+acknowledged but LOST        : 0
+stored but not acknowledged  : 0  (write applied, reply lost in the failover)
+failed attempts              : 1  {'WriteError': 1}
+longest pause between acks   : 20.99 s  (08:20:48.337 -> 08:21:09.322 UTC)
+verdict                      : NO acknowledged write lost
+primary of rsL after the failover: rsl2
+ Container rsl1 Starting 
+ Container rsl1 Started 

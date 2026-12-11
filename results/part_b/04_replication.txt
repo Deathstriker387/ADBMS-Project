@@ -1,0 +1,30 @@
+﻿shard  member       state              students    enrollments        courses faculty_public  payroll
+rsM    rsm1:27018   PRIMARY               15000         120000            450            600     1200
+rsM    rsm2:27018   SECONDARY             15000         120000            450            600     1200
+rsM    rsm3:27018   SECONDARY             15000         120000            450            600     1200
+
+rsL    rsl1:27018   PRIMARY                9000          72000            270            360        0
+rsL    rsl2:27018   SECONDARY              9000          72000            270            360        0
+rsL    rsl3:27018   SECONDARY              9000          72000            270            360        0
+
+rsF    rsf1:27018   PRIMARY                6000          48000            180            240        0
+rsF    rsf2:27018   SECONDARY              6000          48000            180            240        0
+rsF    rsf3:27018   SECONDARY              6000          48000            180            240        0
+
+Every member of a shard holds the same counts: the secondaries replicate the primary.
+Payroll exists only on rsM, whose three members are all at Main.
+shard  member       state              students    enrollments        courses faculty_public  payroll
+rsM    rsm1:27018   PRIMARY               15000         120000            450            600     1200
+rsM    rsm2:27018   SECONDARY             15000         120000            450            600     1200
+rsM    rsm3:27018   SECONDARY             15000         120000            450            600     1200
+
+rsL    rsl1:27018   PRIMARY                9000          72000            270            360        0
+rsL    rsl2:27018   SECONDARY              9000          72000            270            360        0
+rsL    rsl3:27018   SECONDARY              9000          72000            270            360        0
+
+rsF    rsf1:27018   PRIMARY                6000          48000            180            240        0
+rsF    rsf2:27018   SECONDARY              6000          48000            180            240        0
+rsF    rsf3:27018   SECONDARY              6000          48000            180            240        0
+
+Every member of a shard holds the same counts: the secondaries replicate the primary.
+Payroll exists only on rsM, whose three members are all at Main.

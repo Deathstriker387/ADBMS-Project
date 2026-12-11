@@ -22,6 +22,12 @@ WORKLOAD = {
     "Q6": 5,
 }
 CAMPUS_CODES = ("M", "L", "F")
+# "baseline": the single-node layout (one faculty collection, enrollments without Campus).
+# "cluster": the Deliverable 1 design (Campus on enrollments, FACULTY split into
+# university.faculty_public and hr.faculty_payroll). The queries, their weights and the
+# random draws are identical in both; only the collection names and Q2's extra Campus
+# filter (needed for a targeted query) differ.
+SCHEMA = os.environ.get("WORKLOAD_SCHEMA", "baseline")
 RESULT_FIELDS = [
     "run_timestamp_utc",
     "database_version",
@@ -45,6 +51,16 @@ def consume(cursor):
     return count
 
 
+def campus_for_sid(sid):
+    """Home campus of a student, from the same 50/30/20 split as the seed script."""
+    index = int(sid[1:]) - 1
+    if index < 15000:
+        return "M"
+    if index < 24000:
+        return "L"
+    return "F"
+
+
 def execute_query(database, query_id, rng):
     if query_id == "Q1":
         campus = rng.choice(CAMPUS_CODES)
@@ -57,10 +73,11 @@ def execute_query(database, query_id, rng):
 
     if query_id == "Q2":
         sid = f"S{rng.randint(1, 30000):05d}"
+        match = {"SID": sid} if SCHEMA == "baseline" else {"Campus": campus_for_sid(sid), "SID": sid}
         return consume(
             database.enrollments.aggregate(
                 [
-                    {"$match": {"SID": sid}},
+                    {"$match": match},
                     {
                         "$lookup": {
                             "from": "courses",
@@ -113,16 +130,18 @@ def execute_query(database, query_id, rng):
         )
 
     if query_id == "Q4":
+        faculty = database.faculty if SCHEMA == "baseline" else database.faculty_public
         return consume(
-            database.faculty.find(
+            faculty.find(
                 {},
                 {"_id": 0, "Name": 1, "Dept": 1, "Email": 1},
             )
         )
 
     if query_id == "Q5":
+        payroll = database.faculty if SCHEMA == "baseline" else database.client["hr"].faculty_payroll
         return consume(
-            database.faculty.find(
+            payroll.find(
                 {},
                 {"_id": 0, "Name": 1, "Salary": 1, "BankAccount": 1},
             )
@@ -215,7 +234,12 @@ def append_result(path, row, overwrite=False):
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Benchmark the centralized university MongoDB using Q1-Q6."
+        description="Benchmark the university MongoDB (single node or cluster) using Q1-Q6."
+    )
+    parser.add_argument(
+        "--schema",
+        choices=("baseline", "cluster"),
+        default=os.environ.get("WORKLOAD_SCHEMA", "baseline"),
     )
     parser.add_argument("--clients", nargs="+", type=int, default=[1, 4, 8, 16])
     parser.add_argument("--duration-seconds", type=int, default=60)
@@ -231,6 +255,8 @@ def parse_args():
 
 def main():
     args = parse_args()
+    global SCHEMA
+    SCHEMA = args.schema
     if any(clients < 1 for clients in args.clients):
         raise ValueError("Client counts must be positive integers.")
     if args.duration_seconds < 1 or args.warmup_seconds < 0:
@@ -243,7 +269,7 @@ def main():
         client.admin.command("ping")
         database = client.get_database()
         version = client.server_info()["version"]
-        print(f"Connected to MongoDB {version}; workload weights: {WORKLOAD}")
+        print(f"Connected to MongoDB {version} ({SCHEMA} layout); workload weights: {WORKLOAD}")
         had_errors = False
 
         for index, concurrency in enumerate(args.clients):

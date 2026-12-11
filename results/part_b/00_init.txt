@@ -1,0 +1,274 @@
+﻿ Container university-mongo Stopping 
+ Container university-mongo Stopped 
+ Container university-mongo Removing 
+ Container university-mongo Removed 
+ Network adbms-project_default Removing 
+ Network adbms-project_default Removed 
+ Network university-clusternet Creating 
+ Network university-clusternet Created 
+ Volume university-cluster_rsl2-data Creating 
+ Volume university-cluster_rsl2-data Created 
+ Volume university-cluster_rsf2-data Creating 
+ Volume university-cluster_rsf2-data Created 
+ Volume university-cluster_cfg1-data Creating 
+ Volume university-cluster_cfg1-data Created 
+ Volume university-cluster_rsl1-data Creating 
+ Volume university-cluster_rsl1-data Created 
+ Volume university-cluster_rsm3-data Creating 
+ Volume university-cluster_rsm3-data Created 
+ Volume university-cluster_rsm1-data Creating 
+ Volume university-cluster_rsm1-data Created 
+ Volume university-cluster_rsl3-data Creating 
+ Volume university-cluster_rsl3-data Created 
+ Volume university-cluster_cfg3-data Creating 
+ Volume university-cluster_cfg3-data Created 
+ Volume university-cluster_rsf3-data Creating 
+ Volume university-cluster_rsf3-data Created 
+ Volume university-cluster_rsf1-data Creating 
+ Volume university-cluster_rsf1-data Created 
+ Volume university-cluster_cfg2-data Creating 
+ Volume university-cluster_cfg2-data Created 
+ Volume university-cluster_rsm2-data Creating 
+ Volume university-cluster_rsm2-data Created 
+ Container cfg1 Creating 
+ Container rsl1 Creating 
+ Container rsl2 Creating 
+ Container rsm2 Creating 
+ Container rsm3 Creating 
+ Container cfg3 Creating 
+ Container cfg2 Creating 
+ Container rsm1 Creating 
+ Container rsf3 Creating 
+ Container rsl3 Creating 
+ Container rsf1 Creating 
+ Container rsf2 Creating 
+ Container rsl3 Created 
+ Container rsm2 Created 
+ Container rsl1 Created 
+ Container cfg2 Created 
+ Container cfg3 Created 
+ Container rsl2 Created 
+ Container cfg1 Created 
+ Container mongos-m Creating 
+ Container mongos-l Creating 
+ Container mongos-f Creating 
+ Container rsm3 Created 
+ Container rsf1 Created 
+ Container rsf3 Created 
+ Container rsm1 Created 
+ Container rsf2 Created 
+ Container mongos-m Created 
+ Container mongos-l Created 
+ Container mongos-f Created 
+ Container cluster-init Creating 
+ Container cluster-init Created 
+ Container rsl3 Starting 
+ Container rsl1 Starting 
+ Container cfg3 Starting 
+ Container rsf1 Starting 
+ Container rsf3 Starting 
+ Container rsf2 Starting 
+ Container rsm3 Starting 
+ Container rsl2 Starting 
+ Container rsm2 Starting 
+ Container rsm1 Starting 
+ Container cfg2 Starting 
+ Container cfg1 Starting 
+ Container rsf3 Started 
+ Container rsl1 Started 
+ Container rsf2 Started 
+ Container rsm3 Started 
+ Container rsm1 Started 
+ Container rsl3 Started 
+ Container rsl2 Started 
+ Container rsm2 Started 
+ Container cfg3 Started 
+ Container cfg2 Started 
+ Container cfg1 Started 
+ Container mongos-f Starting 
+ Container mongos-m Starting 
+ Container mongos-l Starting 
+ Container rsf1 Started 
+ Container mongos-f Started 
+ Container mongos-l Started 
+ Container mongos-m Started 
+ Container cluster-init Starting 
+ Container cluster-init Started 
+[init 08:04:12] 1/5 waiting for all mongod processes
+[init 08:04:23] 2/5 initiating replica sets
+cfg1: replica set initiated
+rsm1: replica set initiated
+rsl1: replica set initiated
+rsf1: replica set initiated
+[init 08:04:29] waiting for cfg1:27019 to become primary
+[init 08:04:32] waiting for cfg1:27019 to become primary
+[init 08:04:35] waiting for cfg1:27019 to become primary
+[init 08:04:41] 3/5 waiting for the routers
+[init 08:04:44] 4/5 adding shards, zones and shard keys
+added shard rsM
+added shard rsL
+added shard rsF
+sharded university.students on {"Campus":1,"_id":1}
+sharded university.courses on {"Campus":1,"_id":1}
+sharded university.faculty_public on {"Campus":1,"_id":1}
+sharded university.enrollments on {"Campus":1,"SID":1}
+sharded university.registrations on {"Campus":1,"SID":1}
+{
+  shards: [
+    {
+      id: 'rsM',
+      tags: [
+        'M'
+      ]
+    },
+    {
+      id: 'rsL',
+      tags: [
+        'L'
+      ]
+    },
+    {
+      id: 'rsF',
+      tags: [
+        'F'
+      ]
+    }
+  ]
+}
+[init 08:04:49] 5/5 seeding the dataset through the router (first run takes a few minutes)
+students loaded
+courses loaded
+faculty_public and hr.faculty_payroll loaded
+enrollments: 40000 loaded
+enrollments: 80000 loaded
+enrollments: 120000 loaded
+enrollments: 160000 loaded
+enrollments: 200000 loaded
+enrollments: 240000 loaded
+Seeded distributed university database:
+{
+  students: 30000,
+  courses: 900,
+  enrollments: 240000,
+  faculty_public: 1200,
+  faculty_payroll: 1200
+}
+[init 08:05:07] cluster ready
+ Container rsm2 Running 
+ Container mongos-f Running 
+ Container rsm3 Running 
+ Container rsf3 Running 
+ Container cfg3 Running 
+ Container cfg1 Running 
+ Container rsm1 Running 
+ Container mongos-m Running 
+ Container mongos-l Running 
+ Container rsf2 Running 
+ Container rsl2 Running 
+ Container rsl1 Running 
+ Container rsl3 Running 
+ Container cfg2 Running 
+ Container rsf1 Running 
+ Container cluster-init Starting 
+ Container cluster-init Started 
+[init 08:04:12] 1/5 waiting for all mongod processes
+[init 08:04:23] 2/5 initiating replica sets
+cfg1: replica set initiated
+rsm1: replica set initiated
+rsl1: replica set initiated
+rsf1: replica set initiated
+[init 08:04:29] waiting for cfg1:27019 to become primary
+[init 08:04:32] waiting for cfg1:27019 to become primary
+[init 08:04:35] waiting for cfg1:27019 to become primary
+[init 08:04:41] 3/5 waiting for the routers
+[init 08:04:44] 4/5 adding shards, zones and shard keys
+added shard rsM
+added shard rsL
+added shard rsF
+sharded university.students on {"Campus":1,"_id":1}
+sharded university.courses on {"Campus":1,"_id":1}
+sharded university.faculty_public on {"Campus":1,"_id":1}
+sharded university.enrollments on {"Campus":1,"SID":1}
+sharded university.registrations on {"Campus":1,"SID":1}
+{
+  shards: [
+    {
+      id: 'rsM',
+      tags: [
+        'M'
+      ]
+    },
+    {
+      id: 'rsL',
+      tags: [
+        'L'
+      ]
+    },
+    {
+      id: 'rsF',
+      tags: [
+        'F'
+      ]
+    }
+  ]
+}
+[init 08:04:49] 5/5 seeding the dataset through the router (first run takes a few minutes)
+students loaded
+courses loaded
+faculty_public and hr.faculty_payroll loaded
+enrollments: 40000 loaded
+enrollments: 80000 loaded
+enrollments: 120000 loaded
+enrollments: 160000 loaded
+enrollments: 200000 loaded
+enrollments: 240000 loaded
+Seeded distributed university database:
+{
+  students: 30000,
+  courses: 900,
+  enrollments: 240000,
+  faculty_public: 1200,
+  faculty_payroll: 1200
+}
+[init 08:05:07] cluster ready
+[init 08:12:14] 1/5 waiting for all mongod processes
+[init 08:12:24] 2/5 initiating replica sets
+cfg1: replica set already initiated
+rsm1: replica set already initiated
+rsl1: replica set already initiated
+rsf1: replica set already initiated
+[init 08:12:32] 3/5 waiting for the routers
+[init 08:12:35] 4/5 adding shards, zones and shard keys
+zones set for university.students
+zones set for university.courses
+zones set for university.faculty_public
+zones set for university.enrollments
+zones set for university.registrations
+waiting for the balancer to place university.students (zoneViolation)
+waiting for the balancer to place university.faculty_public (zoneViolation)
+all chunks are on their zone's shard
+{
+  shards: [
+    {
+      id: 'rsM',
+      tags: [
+        'M'
+      ]
+    },
+    {
+      id: 'rsL',
+      tags: [
+        'L'
+      ]
+    },
+    {
+      id: 'rsF',
+      tags: [
+        'F'
+      ]
+    }
+  ]
+}
+[init 08:12:53] 5/5 seeding the dataset through the router (first run takes a few minutes)
+data already seeded, skipping
+[init 08:12:54] cluster ready

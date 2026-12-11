@@ -1,0 +1,22 @@
+﻿ Container university-cluster-tester-run-74eaed46b763 Creating 
+ Container university-cluster-tester-run-74eaed46b763 Created 
+T3 run t3-20261211-132604: 20 clients race for the LAST seat of C0451:Spring 2027 (capacity 30, 29 already taken)
+
+Phase A  WITHOUT safeguard (read seats, then write seats+1)
+  clients told 'registered' : 9
+  registrations stored      : 9  for 1 free seat
+  seat counter afterwards   : 30  (counter is wrong: lost updates)
+  R1 never oversold         : BROKEN - section oversold
+
+Phase B  WITH safeguard (transaction: conditional $inc where enrolled < capacity, w: majority)
+  clients told 'registered' : 1
+  clients told 'full'       : 19
+  registrations stored      : 1
+  seat counter afterwards   : 30 / 30
+  R1 never oversold         : HOLDS
+
+Phase C  20 clients register student S15050 in C0451 Spring 2027 at once
+  succeeded                 : 1
+  rejected as duplicate     : 19
+  registrations stored      : 1
+  R2 never double-enrolled  : HOLDS

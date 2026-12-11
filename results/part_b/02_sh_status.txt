@@ -1,0 +1,422 @@
+﻿shardingVersion
+{ _id: 1, clusterId: ObjectId('6b1bae9334eb37d50c8265bc') }
+---
+shards
+[
+  {
+    _id: 'rsF',
+    host: 'rsF/rsf1:27018,rsf2:27018,rsf3:27018',
+    state: 1,
+    topologyTime: Timestamp({ t: 1796976286, i: 16 }),
+    tags: [ 'F' ]
+  },
+  {
+    _id: 'rsL',
+    host: 'rsL/rsl1:27018,rsl2:27018,rsl3:27018',
+    state: 1,
+    topologyTime: Timestamp({ t: 1796976286, i: 2 }),
+    tags: [ 'L' ]
+  },
+  {
+    _id: 'rsM',
+    host: 'rsM/rsm1:27018,rsm2:27018,rsm3:27018',
+    state: 1,
+    topologyTime: Timestamp({ t: 1796976285, i: 2 }),
+    tags: [ 'M' ]
+  }
+]
+---
+active mongoses
+[ { '7.0.43': 3 } ]
+---
+autosplit
+{ 'Currently enabled': 'yes' }
+---
+automerge
+{ 'Currently enabled': 'yes' }
+---
+balancer
+{
+  'Currently enabled': 'yes',
+  'Currently running': 'no',
+  'Failed balancer rounds in last 5 attempts': 0,
+  'Migration Results for the last 24 hours': { '10': 'Success' }
+}
+---
+shardedDataDistribution
+[
+  {
+    ns: 'university.faculty_public',
+    shards: [
+      {
+        shardName: 'rsF',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 240,
+        ownedSizeBytes: 38400,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'rsM',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 600,
+        ownedSizeBytes: 95400,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'rsL',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 360,
+        ownedSizeBytes: 57240,
+        orphanedSizeBytes: 0
+      }
+    ]
+  },
+  {
+    ns: 'config.system.sessions',
+    shards: [
+      {
+        shardName: 'rsF',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 71,
+        ownedSizeBytes: 7029,
+        orphanedSizeBytes: 0
+      }
+    ]
+  },
+  {
+    ns: 'university.enrollments',
+    shards: [
+      {
+        shardName: 'rsF',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 48000,
+        ownedSizeBytes: 5808000,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'rsM',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 120000,
+        ownedSizeBytes: 14520000,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'rsL',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 72000,
+        ownedSizeBytes: 8712000,
+        orphanedSizeBytes: 0
+      }
+    ]
+  },
+  {
+    ns: 'university.students',
+    shards: [
+      {
+        shardName: 'rsF',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 6000,
+        ownedSizeBytes: 762000,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'rsM',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 15000,
+        ownedSizeBytes: 1905000,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'rsL',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 9000,
+        ownedSizeBytes: 1143000,
+        orphanedSizeBytes: 0
+      }
+    ]
+  },
+  {
+    ns: 'university.courses',
+    shards: [
+      {
+        shardName: 'rsF',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 180,
+        ownedSizeBytes: 19440,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'rsM',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 450,
+        ownedSizeBytes: 48600,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'rsL',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 270,
+        ownedSizeBytes: 29160,
+        orphanedSizeBytes: 0
+      }
+    ]
+  },
+  {
+    ns: 'university.registrations',
+    shards: [
+      {
+        shardName: 'rsF',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 0,
+        ownedSizeBytes: 0,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'rsM',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 0,
+        ownedSizeBytes: 0,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'rsL',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 0,
+        ownedSizeBytes: 0,
+        orphanedSizeBytes: 0
+      }
+    ]
+  }
+]
+---
+databases
+[
+  {
+    database: { _id: 'config', primary: 'config', partitioned: true },
+    collections: {
+      'config.system.sessions': {
+        shardKey: { _id: 1 },
+        unique: false,
+        balancing: true,
+        allowMigrations: true,
+        chunkMetadata: [ { shard: 'rsF', nChunks: 1 } ],
+        chunks: [
+          { min: { _id: MinKey() }, max: { _id: MaxKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 1, i: 0 }) }
+        ],
+        tags: []
+      }
+    }
+  },
+  {
+    database: {
+      _id: 'hr',
+      primary: 'rsM',
+      partitioned: false,
+      version: {
+        uuid: UUID('4e93e3ae-dbb7-4cae-9c23-5f4a605e672f'),
+        timestamp: Timestamp({ t: 1796976286, i: 27 }),
+        lastMod: 1
+      }
+    },
+    collections: {}
+  },
+  {
+    database: {
+      _id: 'university',
+      primary: 'rsM',
+      partitioned: false,
+      version: {
+        uuid: UUID('1504dfee-d651-40c2-9329-1ce925489f85'),
+        timestamp: Timestamp({ t: 1796976286, i: 19 }),
+        lastMod: 1
+      }
+    },
+    collections: {
+      'university.courses': {
+        shardKey: { Campus: 1, _id: 1 },
+        unique: false,
+        balancing: true,
+        allowMigrations: true,
+        chunkMetadata: [
+          { shard: 'rsF', nChunks: 3 },
+          { shard: 'rsL', nChunks: 2 },
+          { shard: 'rsM', nChunks: 2 }
+        ],
+        chunks: [
+          { min: { Campus: MinKey(), _id: MinKey() }, max: { Campus: 'F', _id: MinKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 3, i: 1 }) },
+          { min: { Campus: 'F', _id: MinKey() }, max: { Campus: 'F', _id: MaxKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 1, i: 1 }) },
+          { min: { Campus: 'F', _id: MaxKey() }, max: { Campus: 'L', _id: MinKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 2, i: 0 }) },
+          { min: { Campus: 'L', _id: MinKey() }, max: { Campus: 'L', _id: MaxKey() }, 'on shard': 'rsL', 'last modified': Timestamp({ t: 1, i: 3 }) },
+          { min: { Campus: 'L', _id: MaxKey() }, max: { Campus: 'M', _id: MinKey() }, 'on shard': 'rsL', 'last modified': Timestamp({ t: 1, i: 4 }) },
+          { min: { Campus: 'M', _id: MinKey() }, max: { Campus: 'M', _id: MaxKey() }, 'on shard': 'rsM', 'last modified': Timestamp({ t: 2, i: 1 }) },
+          { min: { Campus: 'M', _id: MaxKey() }, max: { Campus: MaxKey(), _id: MaxKey() }, 'on shard': 'rsM', 'last modified': Timestamp({ t: 3, i: 0 }) }
+        ],
+        tags: [
+          {
+            tag: 'F',
+            min: { Campus: MinKey(), _id: MinKey() },
+            max: { Campus: 'L', _id: MinKey() }
+          },
+          {
+            tag: 'L',
+            min: { Campus: 'L', _id: MinKey() },
+            max: { Campus: 'M', _id: MinKey() }
+          },
+          {
+            tag: 'M',
+            min: { Campus: 'M', _id: MinKey() },
+            max: { Campus: MaxKey(), _id: MaxKey() }
+          }
+        ]
+      },
+      'university.enrollments': {
+        shardKey: { Campus: 1, SID: 1 },
+        unique: false,
+        balancing: true,
+        allowMigrations: true,
+        chunkMetadata: [
+          { shard: 'rsF', nChunks: 3 },
+          { shard: 'rsL', nChunks: 2 },
+          { shard: 'rsM', nChunks: 2 }
+        ],
+        chunks: [
+          { min: { Campus: MinKey(), SID: MinKey() }, max: { Campus: 'F', SID: MinKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 2, i: 1 }) },
+          { min: { Campus: 'F', SID: MinKey() }, max: { Campus: 'F', SID: MaxKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 1, i: 1 }) },
+          { min: { Campus: 'F', SID: MaxKey() }, max: { Campus: 'L', SID: MinKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 3, i: 0 }) },
+          { min: { Campus: 'L', SID: MinKey() }, max: { Campus: 'L', SID: MaxKey() }, 'on shard': 'rsL', 'last modified': Timestamp({ t: 1, i: 3 }) },
+          { min: { Campus: 'L', SID: MaxKey() }, max: { Campus: 'M', SID: MinKey() }, 'on shard': 'rsL', 'last modified': Timestamp({ t: 1, i: 4 }) },
+          { min: { Campus: 'M', SID: MinKey() }, max: { Campus: 'M', SID: MaxKey() }, 'on shard': 'rsM', 'last modified': Timestamp({ t: 3, i: 1 }) },
+          { min: { Campus: 'M', SID: MaxKey() }, max: { Campus: MaxKey(), SID: MaxKey() }, 'on shard': 'rsM', 'last modified': Timestamp({ t: 2, i: 0 }) }
+        ],
+        tags: [
+          {
+            tag: 'F',
+            min: { Campus: MinKey(), SID: MinKey() },
+            max: { Campus: 'L', SID: MinKey() }
+          },
+          {
+            tag: 'L',
+            min: { Campus: 'L', SID: MinKey() },
+            max: { Campus: 'M', SID: MinKey() }
+          },
+          {
+            tag: 'M',
+            min: { Campus: 'M', SID: MinKey() },
+            max: { Campus: MaxKey(), SID: MaxKey() }
+          }
+        ]
+      },
+      'university.faculty_public': {
+        shardKey: { Campus: 1, _id: 1 },
+        unique: false,
+        balancing: true,
+        allowMigrations: true,
+        chunkMetadata: [
+          { shard: 'rsF', nChunks: 3 },
+          { shard: 'rsL', nChunks: 2 },
+          { shard: 'rsM', nChunks: 2 }
+        ],
+        chunks: [
+          { min: { Campus: MinKey(), _id: MinKey() }, max: { Campus: 'F', _id: MinKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 3, i: 1 }) },
+          { min: { Campus: 'F', _id: MinKey() }, max: { Campus: 'F', _id: MaxKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 1, i: 1 }) },
+          { min: { Campus: 'F', _id: MaxKey() }, max: { Campus: 'L', _id: MinKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 2, i: 0 }) },
+          { min: { Campus: 'L', _id: MinKey() }, max: { Campus: 'L', _id: MaxKey() }, 'on shard': 'rsL', 'last modified': Timestamp({ t: 1, i: 3 }) },
+          { min: { Campus: 'L', _id: MaxKey() }, max: { Campus: 'M', _id: MinKey() }, 'on shard': 'rsL', 'last modified': Timestamp({ t: 1, i: 4 }) },
+          { min: { Campus: 'M', _id: MinKey() }, max: { Campus: 'M', _id: MaxKey() }, 'on shard': 'rsM', 'last modified': Timestamp({ t: 2, i: 1 }) },
+          { min: { Campus: 'M', _id: MaxKey() }, max: { Campus: MaxKey(), _id: MaxKey() }, 'on shard': 'rsM', 'last modified': Timestamp({ t: 3, i: 0 }) }
+        ],
+        tags: [
+          {
+            tag: 'F',
+            min: { Campus: MinKey(), _id: MinKey() },
+            max: { Campus: 'L', _id: MinKey() }
+          },
+          {
+            tag: 'L',
+            min: { Campus: 'L', _id: MinKey() },
+            max: { Campus: 'M', _id: MinKey() }
+          },
+          {
+            tag: 'M',
+            min: { Campus: 'M', _id: MinKey() },
+            max: { Campus: MaxKey(), _id: MaxKey() }
+          }
+        ]
+      },
+      'university.registrations': {
+        shardKey: { Campus: 1, SID: 1 },
+        unique: false,
+        balancing: true,
+        allowMigrations: true,
+        chunkMetadata: [
+          { shard: 'rsF', nChunks: 3 },
+          { shard: 'rsL', nChunks: 2 },
+          { shard: 'rsM', nChunks: 2 }
+        ],
+        chunks: [
+          { min: { Campus: MinKey(), SID: MinKey() }, max: { Campus: 'F', SID: MinKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 2, i: 1 }) },
+          { min: { Campus: 'F', SID: MinKey() }, max: { Campus: 'F', SID: MaxKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 1, i: 1 }) },
+          { min: { Campus: 'F', SID: MaxKey() }, max: { Campus: 'L', SID: MinKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 3, i: 0 }) },
+          { min: { Campus: 'L', SID: MinKey() }, max: { Campus: 'L', SID: MaxKey() }, 'on shard': 'rsL', 'last modified': Timestamp({ t: 1, i: 3 }) },
+          { min: { Campus: 'L', SID: MaxKey() }, max: { Campus: 'M', SID: MinKey() }, 'on shard': 'rsL', 'last modified': Timestamp({ t: 1, i: 4 }) },
+          { min: { Campus: 'M', SID: MinKey() }, max: { Campus: 'M', SID: MaxKey() }, 'on shard': 'rsM', 'last modified': Timestamp({ t: 3, i: 1 }) },
+          { min: { Campus: 'M', SID: MaxKey() }, max: { Campus: MaxKey(), SID: MaxKey() }, 'on shard': 'rsM', 'last modified': Timestamp({ t: 2, i: 0 }) }
+        ],
+        tags: [
+          {
+            tag: 'F',
+            min: { Campus: MinKey(), SID: MinKey() },
+            max: { Campus: 'L', SID: MinKey() }
+          },
+          {
+            tag: 'L',
+            min: { Campus: 'L', SID: MinKey() },
+            max: { Campus: 'M', SID: MinKey() }
+          },
+          {
+            tag: 'M',
+            min: { Campus: 'M', SID: MinKey() },
+            max: { Campus: MaxKey(), SID: MaxKey() }
+          }
+        ]
+      },
+      'university.students': {
+        shardKey: { Campus: 1, _id: 1 },
+        unique: false,
+        balancing: true,
+        allowMigrations: true,
+        chunkMetadata: [
+          { shard: 'rsF', nChunks: 3 },
+          { shard: 'rsL', nChunks: 2 },
+          { shard: 'rsM', nChunks: 2 }
+        ],
+        chunks: [
+          { min: { Campus: MinKey(), _id: MinKey() }, max: { Campus: 'F', _id: MinKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 3, i: 1 }) },
+          { min: { Campus: 'F', _id: MinKey() }, max: { Campus: 'F', _id: MaxKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 1, i: 1 }) },
+          { min: { Campus: 'F', _id: MaxKey() }, max: { Campus: 'L', _id: MinKey() }, 'on shard': 'rsF', 'last modified': Timestamp({ t: 2, i: 0 }) },
+          { min: { Campus: 'L', _id: MinKey() }, max: { Campus: 'L', _id: MaxKey() }, 'on shard': 'rsL', 'last modified': Timestamp({ t: 1, i: 3 }) },
+          { min: { Campus: 'L', _id: MaxKey() }, max: { Campus: 'M', _id: MinKey() }, 'on shard': 'rsL', 'last modified': Timestamp({ t: 1, i: 4 }) },
+          { min: { Campus: 'M', _id: MinKey() }, max: { Campus: 'M', _id: MaxKey() }, 'on shard': 'rsM', 'last modified': Timestamp({ t: 2, i: 1 }) },
+          { min: { Campus: 'M', _id: MaxKey() }, max: { Campus: MaxKey(), _id: MaxKey() }, 'on shard': 'rsM', 'last modified': Timestamp({ t: 3, i: 0 }) }
+        ],
+        tags: [
+          {
+            tag: 'F',
+            min: { Campus: MinKey(), _id: MinKey() },
+            max: { Campus: 'L', _id: MinKey() }
+          },
+          {
+            tag: 'L',
+            min: { Campus: 'L', _id: MinKey() },
+            max: { Campus: 'M', _id: MinKey() }
+          },
+          {
+            tag: 'M',
+            min: { Campus: 'M', _id: MinKey() },
+            max: { Campus: MaxKey(), _id: MaxKey() }
+          }
+        ]
+      }
+    }
+  }
+]

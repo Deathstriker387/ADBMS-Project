@@ -1,0 +1,114 @@
+﻿ Image university-cluster-benchmark Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 571B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 221B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 2.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 11.31kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#6 DONE 0.1s
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [2/5] WORKDIR /app
+#8 CACHED
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/5] COPY load_test.py .
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers 0.1s done
+#11 exporting manifest sha256:2024172913e2746390630281a5a084f7358947f535db036a1dd5da21cce6d9d1 0.0s done
+#11 exporting config sha256:bc53f8aaa7bd782ad204a5c4fa5cde4f41f5f1042008a6b751858afc0c25bd92 0.0s done
+#11 exporting attestation manifest sha256:ff0c8884a59495a82e7d21aee6a252ad4809dd897f75bfc7af4e49d13921fb17 0.0s done
+#11 exporting manifest list sha256:99a83fc8b4c785973f2d5aa570924c19c2fdec87fdac52d3c1663f7eb8ac85d6
+#11 exporting manifest list sha256:99a83fc8b4c785973f2d5aa570924c19c2fdec87fdac52d3c1663f7eb8ac85d6 0.0s done
+#11 naming to docker.io/library/university-cluster-benchmark:latest done
+#11 unpacking to docker.io/library/university-cluster-benchmark:latest 0.0s done
+#11 DONE 0.4s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image university-cluster-benchmark Built 
+ Container university-cluster-benchmark-run-a7f31c210934 Creating 
+ Container university-cluster-benchmark-run-a7f31c210934 Created 
+Connected to MongoDB 7.0.43 (cluster layout); workload weights: {'Q1': 40, 'Q2': 5000, 'Q3': 300, 'Q4': 2000, 'Q5': 2, 'Q6': 5}
+1 clients: 1413 operations, 23.55 ops/s, avg 42.53 ms, p95 46.84 ms, errors 0 (warm-up 0); saved to /results/cluster.csv
+4 clients: 4164 operations, 69.40 ops/s, avg 57.83 ms, p95 67.90 ms, errors 0 (warm-up 0); saved to /results/cluster.csv
+8 clients: 4837 operations, 80.62 ops/s, avg 99.39 ms, p95 111.04 ms, errors 0 (warm-up 0); saved to /results/cluster.csv
+16 clients: 4817 operations, 80.28 ops/s, avg 199.86 ms, p95 199.61 ms, errors 0 (warm-up 0); saved to /results/cluster.csv
+ Image university-cluster-benchmark Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 571B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 221B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 2.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 69B 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#6 DONE 0.0s
+
+#7 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#7 CACHED
+
+#8 [2/5] WORKDIR /app
+#8 CACHED
+
+#9 [3/5] COPY requirements.txt .
+#9 CACHED
+
+#10 [5/5] COPY load_test.py .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:2024172913e2746390630281a5a084f7358947f535db036a1dd5da21cce6d9d1 done
+#11 exporting config sha256:bc53f8aaa7bd782ad204a5c4fa5cde4f41f5f1042008a6b751858afc0c25bd92 done
+#11 exporting attestation manifest sha256:8c1d95c48beece3fa311893ebf6205ef9865549b848ef777ca8284158d626142
+#11 exporting attestation manifest sha256:8c1d95c48beece3fa311893ebf6205ef9865549b848ef777ca8284158d626142 0.0s done
+#11 exporting manifest list sha256:9a2caafae46292a0a19a819b4ceaca2db70b95ea579a72ada05f387cca3bcbac 0.0s done
+#11 naming to docker.io/library/university-cluster-benchmark:latest done
+#11 unpacking to docker.io/library/university-cluster-benchmark:latest 0.0s done
+#11 DONE 0.2s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image university-cluster-benchmark Built 
+ Container university-cluster-benchmark-run-1bf773dbebeb Creating 
+ Container university-cluster-benchmark-run-1bf773dbebeb Created 
+Connected to MongoDB 7.0.43 (cluster layout); workload weights: {'Q1': 40, 'Q2': 5000, 'Q3': 300, 'Q4': 2000, 'Q5': 2, 'Q6': 5}
+1 clients: 1330 operations, 22.17 ops/s, avg 45.08 ms, p95 51.55 ms, errors 0 (warm-up 0); saved to /results/cluster.csv
+4 clients: 3033 operations, 50.55 ops/s, avg 79.29 ms, p95 133.10 ms, errors 0 (warm-up 0); saved to /results/cluster.csv
+8 clients: 3586 operations, 59.77 ops/s, avg 134.40 ms, p95 189.50 ms, errors 0 (warm-up 0); saved to /results/cluster.csv
+16 clients: 4302 operations, 71.70 ops/s, avg 225.16 ms, p95 263.03 ms, errors 0 (warm-up 0); saved to /results/cluster.csv

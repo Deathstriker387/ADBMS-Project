@@ -1,0 +1,32 @@
+﻿NAME       IMAGE       STATUS              PORTS
+cfg1       mongo:7.0   Up About a minute   27017/tcp
+cfg2       mongo:7.0   Up About a minute   27017/tcp
+cfg3       mongo:7.0   Up About a minute   27017/tcp
+mongos-f   mongo:7.0   Up About a minute   127.0.0.1:27022->27017/tcp
+mongos-l   mongo:7.0   Up About a minute   127.0.0.1:27021->27017/tcp
+mongos-m   mongo:7.0   Up About a minute   127.0.0.1:27020->27017/tcp
+rsf1       mongo:7.0   Up About a minute   27017/tcp
+rsf2       mongo:7.0   Up About a minute   27017/tcp
+rsf3       mongo:7.0   Up About a minute   27017/tcp
+rsl1       mongo:7.0   Up About a minute   27017/tcp
+rsl2       mongo:7.0   Up About a minute   27017/tcp
+rsl3       mongo:7.0   Up About a minute   27017/tcp
+rsm1       mongo:7.0   Up About a minute   27017/tcp
+rsm2       mongo:7.0   Up About a minute   27017/tcp
+rsm3       mongo:7.0   Up About a minute   27017/tcp
+NAME       IMAGE       STATUS         PORTS
+cfg1       mongo:7.0   Up 8 minutes   27017/tcp
+cfg2       mongo:7.0   Up 8 minutes   27017/tcp
+cfg3       mongo:7.0   Up 8 minutes   27017/tcp
+mongos-f   mongo:7.0   Up 8 minutes   127.0.0.1:27022->27017/tcp
+mongos-l   mongo:7.0   Up 8 minutes   127.0.0.1:27021->27017/tcp
+mongos-m   mongo:7.0   Up 8 minutes   127.0.0.1:27020->27017/tcp
+rsf1       mongo:7.0   Up 8 minutes   27017/tcp
+rsf2       mongo:7.0   Up 8 minutes   27017/tcp
+rsf3       mongo:7.0   Up 8 minutes   27017/tcp
+rsl1       mongo:7.0   Up 8 minutes   27017/tcp
+rsl2       mongo:7.0   Up 8 minutes   27017/tcp
+rsl3       mongo:7.0   Up 8 minutes   27017/tcp
+rsm1       mongo:7.0   Up 8 minutes   27017/tcp
+rsm2       mongo:7.0   Up 8 minutes   27017/tcp
+rsm3       mongo:7.0   Up 8 minutes   27017/tcp

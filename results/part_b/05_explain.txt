@@ -1,0 +1,83 @@
+﻿Routing analysis through mongos (explain executionStats)
+
+Q2  enrollments.find({Campus: 'L', SID: 'S20000'})   [68% of the workload]
+  Filter contains the full shard key prefix {Campus, SID}, so mongos routes to one shard.
+  mongos stage : SINGLE_SHARD  ->  TARGETED (one shard)
+  shards used  : rsL
+  returned 8 docs, examined 8 docs, 2 ms
+
+Q2  as the benchmark runs it: aggregate $match {Campus, SID} + $lookup courses
+  The $match stage is routed to one shard; the $lookup into courses runs from that shard.
+  shards used  : rsL  ->  TARGETED (one shard)
+
+Q1  students.find({Campus: 'F', CGPA: {$lt: 2.0}})
+  Campus is the first shard-key field, so mongos routes to the Faisalabad shard only.
+  mongos stage : SHARD_MERGE  ->  SCATTER-GATHER (all shards)
+  shards used  : rsM, rsF
+  returned 2990 docs, examined 2990 docs, 14 ms
+
+Q4  faculty_public.find({}, {Name, Dept, Email})   [27% of the workload]
+  No filter at all: the directory needs every campus, so all three shards answer.
+  mongos stage : SHARD_MERGE  ->  SCATTER-GATHER (all shards)
+  shards used  : rsF, rsL, rsM
+  returned 1200 docs, examined 1200 docs, 3 ms
+
+Q3  enrollments.find({CID: 'C0451'})
+  CID is not in the shard key; cross-campus electives may sit on any shard.
+  mongos stage : SHARD_MERGE  ->  SCATTER-GATHER (all shards)
+  shards used  : rsF, rsL, rsM
+  returned 357 docs, examined 357 docs, 3 ms
+
+Q2 without Campus: enrollments.find({SID: 'S20000'})
+  Same query as the baseline used. SID alone is not a shard-key prefix, so it is scattered.
+  mongos stage : SHARD_MERGE  ->  SCATTER-GATHER (all shards)
+  shards used  : rsF, rsL, rsM
+  returned 8 docs, examined 8 docs, 2 ms
+
+Conclusion: the shard key serves the most frequent query (Q2) as a targeted query,
+provided the application passes the student's campus. Q4 and Q3 are scatter-gather.
+Routing analysis through mongos (explain executionStats)
+
+Q2  enrollments.find({Campus: 'L', SID: 'S20000'})   [68% of the workload]
+  Filter contains the full shard key prefix {Campus, SID}, so mongos routes to one shard.
+  mongos stage : SINGLE_SHARD  ->  TARGETED (one shard)
+  shards used  : rsL
+  returned 8 docs, examined 8 docs, 1 ms
+
+Q2  as the benchmark runs it: aggregate $match {Campus, SID} + $lookup courses
+  The $match stage is routed to one shard; the $lookup into courses runs from that shard.
+  shards used  : rsL  ->  TARGETED (one shard)
+
+Q2's $lookup step: courses.find({CID: 'C0009'})   [runs once per enrollment, ~8 times per Q2]
+  courses is sharded on {Campus, _id}; the lookup matches on CID, which is not a shard-key prefix,
+  so every course lookup inside Q2 is sent to all three shards.
+  mongos stage : SHARD_MERGE  ->  SCATTER-GATHER (all shards)
+  shards used  : rsF, rsL, rsM
+  returned 1 docs, examined 900 docs, 2 ms
+
+Q1  students.find({Campus: 'F', CGPA: {$lt: 2.0}})
+  Campus is the first shard-key field, so mongos routes to the Faisalabad shard only.
+  mongos stage : SINGLE_SHARD  ->  TARGETED (one shard)
+  shards used  : rsF
+  returned 2990 docs, examined 2990 docs, 14 ms
+
+Q4  faculty_public.find({}, {Name, Dept, Email})   [27% of the workload]
+  No filter at all: the directory needs every campus, so all three shards answer.
+  mongos stage : SHARD_MERGE  ->  SCATTER-GATHER (all shards)
+  shards used  : rsL, rsF, rsM
+  returned 1200 docs, examined 1200 docs, 3 ms
+
+Q3  enrollments.find({CID: 'C0451'})
+  CID is not in the shard key; cross-campus electives may sit on any shard.
+  mongos stage : SHARD_MERGE  ->  SCATTER-GATHER (all shards)
+  shards used  : rsF, rsL, rsM
+  returned 357 docs, examined 357 docs, 3 ms
+
+Q2 without Campus: enrollments.find({SID: 'S20000'})
+  Same query as the baseline used. SID alone is not a shard-key prefix, so it is scattered.
+  mongos stage : SHARD_MERGE  ->  SCATTER-GATHER (all shards)
+  shards used  : rsF, rsM, rsL
+  returned 8 docs, examined 8 docs, 1 ms
+
+Conclusion: the shard key serves the most frequent query (Q2) as a targeted query,
+provided the application passes the student's campus. Q4 and Q3 are scatter-gather.

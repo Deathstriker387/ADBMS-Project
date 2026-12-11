@@ -1,0 +1,200 @@
+﻿
+==================== university.students ====================
+
+==================== university.enrollments ====================
+
+==================== university.courses ====================
+
+==================== university.faculty_public ====================
+
+==================== Summary: documents per shard ====================
+collection        rsM (Main)  rsL (Lahore)   rsF (Fsd)     total
+students         15000 (50%)    9000 (30%)  6000 (20%)     30000
+enrollments     120000 (50%)   72000 (30%) 48000 (20%)    240000
+courses            450 (50%)     270 (30%)   180 (20%)       900
+faculty_public     600 (50%)     360 (30%)   240 (20%)      1200
+hr.faculty_payroll: 1200 documents, unsharded, primary shard rsM
+
+==================== university.students ====================
+Shard rsF at rsF/rsf1:27018,rsf2:27018,rsf3:27018
+{
+  data: '749KiB',
+  docs: 6000,
+  chunks: 3,
+  'estimated data per chunk': '249KiB',
+  'estimated docs per chunk': 2000
+}
+---
+Shard rsM at rsM/rsm1:27018,rsm2:27018,rsm3:27018
+{
+  data: '1.82MiB',
+  docs: 15000,
+  chunks: 2,
+  'estimated data per chunk': '936KiB',
+  'estimated docs per chunk': 7500
+}
+---
+Shard rsL at rsL/rsl1:27018,rsl2:27018,rsl3:27018
+{
+  data: '1.09MiB',
+  docs: 9000,
+  chunks: 2,
+  'estimated data per chunk': '562KiB',
+  'estimated docs per chunk': 4500
+}
+---
+Totals
+{
+  data: '3.65MiB',
+  docs: 30000,
+  chunks: 7,
+  'Shard rsF': [ '20 % data', '20 % docs in cluster', '127B avg obj size on shard' ],
+  'Shard rsM': [
+    '49.99 % data',
+    '50 % docs in cluster',
+    '127B avg obj size on shard'
+  ],
+  'Shard rsL': [ '30 % data', '30 % docs in cluster', '127B avg obj size on shard' ]
+}
+
+==================== university.enrollments ====================
+Shard rsM at rsM/rsm1:27018,rsm2:27018,rsm3:27018
+{
+  data: '13.91MiB',
+  docs: 120000,
+  chunks: 2,
+  'estimated data per chunk': '6.95MiB',
+  'estimated docs per chunk': 60000
+}
+---
+Shard rsF at rsF/rsf1:27018,rsf2:27018,rsf3:27018
+{
+  data: '5.56MiB',
+  docs: 48000,
+  chunks: 3,
+  'estimated data per chunk': '1.85MiB',
+  'estimated docs per chunk': 16000
+}
+---
+Shard rsL at rsL/rsl1:27018,rsl2:27018,rsl3:27018
+{
+  data: '8.34MiB',
+  docs: 72000,
+  chunks: 2,
+  'estimated data per chunk': '4.17MiB',
+  'estimated docs per chunk': 36000
+}
+---
+Totals
+{
+  data: '27.82MiB',
+  docs: 240000,
+  chunks: 7,
+  'Shard rsM': [ '50 % data', '50 % docs in cluster', '121B avg obj size on shard' ],
+  'Shard rsF': [ '20 % data', '20 % docs in cluster', '121B avg obj size on shard' ],
+  'Shard rsL': [
+    '29.99 % data',
+    '30 % docs in cluster',
+    '121B avg obj size on shard'
+  ]
+}
+
+==================== university.courses ====================
+Shard rsL at rsL/rsl1:27018,rsl2:27018,rsl3:27018
+{
+  data: '28KiB',
+  docs: 270,
+  chunks: 2,
+  'estimated data per chunk': '14KiB',
+  'estimated docs per chunk': 135
+}
+---
+Shard rsF at rsF/rsf1:27018,rsf2:27018,rsf3:27018
+{
+  data: '19KiB',
+  docs: 180,
+  chunks: 3,
+  'estimated data per chunk': '6KiB',
+  'estimated docs per chunk': 60
+}
+---
+Shard rsM at rsM/rsm1:27018,rsm2:27018,rsm3:27018
+{
+  data: '47KiB',
+  docs: 450,
+  chunks: 2,
+  'estimated data per chunk': '23KiB',
+  'estimated docs per chunk': 225
+}
+---
+Totals
+{
+  data: '95KiB',
+  docs: 900,
+  chunks: 7,
+  'Shard rsL': [ '30 % data', '30 % docs in cluster', '108B avg obj size on shard' ],
+  'Shard rsF': [ '20 % data', '20 % docs in cluster', '108B avg obj size on shard' ],
+  'Shard rsM': [
+    '49.99 % data',
+    '50 % docs in cluster',
+    '108B avg obj size on shard'
+  ]
+}
+
+==================== university.faculty_public ====================
+Shard rsL at rsL/rsl1:27018,rsl2:27018,rsl3:27018
+{
+  data: '56KiB',
+  docs: 360,
+  chunks: 2,
+  'estimated data per chunk': '28KiB',
+  'estimated docs per chunk': 180
+}
+---
+Shard rsF at rsF/rsf1:27018,rsf2:27018,rsf3:27018
+{
+  data: '37KiB',
+  docs: 240,
+  chunks: 3,
+  'estimated data per chunk': '12KiB',
+  'estimated docs per chunk': 80
+}
+---
+Shard rsM at rsM/rsm1:27018,rsm2:27018,rsm3:27018
+{
+  data: '93KiB',
+  docs: 600,
+  chunks: 2,
+  'estimated data per chunk': '46KiB',
+  'estimated docs per chunk': 300
+}
+---
+Totals
+{
+  data: '187KiB',
+  docs: 1200,
+  chunks: 7,
+  'Shard rsL': [
+    '29.98 % data',
+    '30 % docs in cluster',
+    '159B avg obj size on shard'
+  ],
+  'Shard rsF': [
+    '20.09 % data',
+    '20 % docs in cluster',
+    '160B avg obj size on shard'
+  ],
+  'Shard rsM': [
+    '49.91 % data',
+    '50 % docs in cluster',
+    '159B avg obj size on shard'
+  ]
+}
+
+==================== Summary: documents per shard ====================
+collection        rsM (Main)  rsL (Lahore)   rsF (Fsd)     total
+students         15000 (50%)    9000 (30%)  6000 (20%)     30000
+enrollments     120000 (50%)   72000 (30%) 48000 (20%)    240000
+courses            450 (50%)     270 (30%)   180 (20%)       900
+faculty_public     600 (50%)     360 (30%)   240 (20%)      1200
+hr.faculty_payroll: 1200 documents, unsharded, primary shard rsM

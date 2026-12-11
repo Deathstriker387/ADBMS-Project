@@ -1,0 +1,20 @@
+{
+  "test": "T1 primary failure under load",
+  "run_id": "t1-rsl-20261211-131930",
+  "campus": "L",
+  "write_concern": "majority",
+  "duration_s": 60.0,
+  "attempts": 5212,
+  "acknowledged": 5211,
+  "failed_attempts": 1,
+  "error_types": {
+    "WriteError": 1
+  },
+  "stored": 5211,
+  "acknowledged_but_lost": 0,
+  "stored_but_not_acknowledged": 0,
+  "longest_pause_s": 20.99,
+  "longest_pause_from_utc": "08:20:48.337",
+  "longest_pause_to_utc": "08:21:09.322",
+  "lost_ids": []
+}

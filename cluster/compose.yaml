@@ -1,0 +1,164 @@
+# Part B: distributed cluster (Deliverable 2)
+# 3 config servers (cfgRS), 3 shards x 3 members (rsM, rsL, rsF), one mongos router per campus.
+# Start from the project folder with:  docker compose -f cluster/compose.yaml up -d --build
+name: university-cluster
+
+x-mongod: &mongod
+  image: mongo:7.0
+  restart: unless-stopped
+  networks: [clusternet]
+
+services:
+  cfg1:
+    <<: *mongod
+    container_name: cfg1
+    command: ["mongod", "--configsvr", "--replSet", "cfgRS", "--port", "27019", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["cfg1-data:/data/configdb"]
+
+  cfg2:
+    <<: *mongod
+    container_name: cfg2
+    command: ["mongod", "--configsvr", "--replSet", "cfgRS", "--port", "27019", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["cfg2-data:/data/configdb"]
+
+  cfg3:
+    <<: *mongod
+    container_name: cfg3
+    command: ["mongod", "--configsvr", "--replSet", "cfgRS", "--port", "27019", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["cfg3-data:/data/configdb"]
+
+  rsm1:   # shard rsM, member 1, placed at Main
+    <<: *mongod
+    container_name: rsm1
+    command: ["mongod", "--shardsvr", "--replSet", "rsM", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["rsm1-data:/data/db"]
+
+  rsm2:   # shard rsM, member 2, placed at Main
+    <<: *mongod
+    container_name: rsm2
+    command: ["mongod", "--shardsvr", "--replSet", "rsM", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["rsm2-data:/data/db"]
+
+  rsm3:   # shard rsM, member 3, placed at Main
+    <<: *mongod
+    container_name: rsm3
+    command: ["mongod", "--shardsvr", "--replSet", "rsM", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["rsm3-data:/data/db"]
+
+  rsl1:   # shard rsL, member 1, placed at Lahore
+    <<: *mongod
+    container_name: rsl1
+    command: ["mongod", "--shardsvr", "--replSet", "rsL", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["rsl1-data:/data/db"]
+
+  rsl2:   # shard rsL, member 2, placed at Lahore
+    <<: *mongod
+    container_name: rsl2
+    command: ["mongod", "--shardsvr", "--replSet", "rsL", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["rsl2-data:/data/db"]
+
+  rsl3:   # shard rsL, member 3, placed at Main (priority 0)
+    <<: *mongod
+    container_name: rsl3
+    command: ["mongod", "--shardsvr", "--replSet", "rsL", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["rsl3-data:/data/db"]
+
+  rsf1:   # shard rsF, member 1, placed at Faisalabad
+    <<: *mongod
+    container_name: rsf1
+    command: ["mongod", "--shardsvr", "--replSet", "rsF", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["rsf1-data:/data/db"]
+
+  rsf2:   # shard rsF, member 2, placed at Faisalabad
+    <<: *mongod
+    container_name: rsf2
+    command: ["mongod", "--shardsvr", "--replSet", "rsF", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["rsf2-data:/data/db"]
+
+  rsf3:   # shard rsF, member 3, placed at Main (priority 0)
+    <<: *mongod
+    container_name: rsf3
+    command: ["mongod", "--shardsvr", "--replSet", "rsF", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["rsf3-data:/data/db"]
+
+  mongos-m:
+    image: mongo:7.0
+    restart: unless-stopped
+    container_name: mongos-m
+    command: ["mongos", "--configdb", "cfgRS/cfg1:27019,cfg2:27019,cfg3:27019", "--bind_ip_all", "--port", "27017"]
+    ports: ["127.0.0.1:27020:27017"]
+    volumes: ["./inspect:/inspect:ro"]
+    networks: [clusternet]
+    depends_on: [cfg1, cfg2, cfg3]
+
+  mongos-l:
+    image: mongo:7.0
+    restart: unless-stopped
+    container_name: mongos-l
+    command: ["mongos", "--configdb", "cfgRS/cfg1:27019,cfg2:27019,cfg3:27019", "--bind_ip_all", "--port", "27017"]
+    ports: ["127.0.0.1:27021:27017"]
+    volumes: ["./inspect:/inspect:ro"]
+    networks: [clusternet]
+    depends_on: [cfg1, cfg2, cfg3]
+
+  mongos-f:
+    image: mongo:7.0
+    restart: unless-stopped
+    container_name: mongos-f
+    command: ["mongos", "--configdb", "cfgRS/cfg1:27019,cfg2:27019,cfg3:27019", "--bind_ip_all", "--port", "27017"]
+    ports: ["127.0.0.1:27022:27017"]
+    volumes: ["./inspect:/inspect:ro"]
+    networks: [clusternet]
+    depends_on: [cfg1, cfg2, cfg3]
+
+  init:   # one-shot: initiates the replica sets, adds shards and zones, shards the collections, seeds the data
+    image: mongo:7.0
+    container_name: cluster-init
+    restart: "no"
+    entrypoint: ["bash", "/init/init-cluster.sh"]
+    volumes: ["./init:/init:ro"]
+    networks: [clusternet]
+    depends_on: [cfg1, cfg2, cfg3, rsm1, rsm2, rsm3, rsl1, rsl2, rsl3, rsf1, rsf2, rsf3, mongos-m, mongos-l, mongos-f]
+
+  benchmark:   # the same load_test.py as the baseline, pointed at the three routers
+    profiles: ["benchmark"]
+    build:
+      context: ../benchmark
+    environment:
+      MONGODB_URI: mongodb://mongos-m:27017,mongos-l:27017,mongos-f:27017/university
+      WORKLOAD_SCHEMA: cluster
+      RESULTS_CSV: /results/cluster.csv
+      PYTHONUNBUFFERED: "1"
+    volumes: ["../results:/results"]
+    networks: [clusternet]
+    depends_on:
+      init:
+        condition: service_completed_successfully
+
+  tester:   # Part C failure and concurrency tests
+    profiles: ["tests"]
+    build:
+      context: ../tests
+    environment:
+      ROUTER_URI: mongodb://mongos-m:27017,mongos-l:27017,mongos-f:27017/university
+      PYTHONUNBUFFERED: "1"
+    volumes: ["../results:/results"]
+    networks: [clusternet]
+
+networks:
+  clusternet:
+    name: university-clusternet
+
+volumes:
+  cfg1-data:
+  cfg2-data:
+  cfg3-data:
+  rsm1-data:
+  rsm2-data:
+  rsm3-data:
+  rsl1-data:
+  rsl2-data:
+  rsl3-data:
+  rsf1-data:
+  rsf2-data:
+  rsf3-data:
