@@ -136,6 +136,7 @@ university.students.createIndex({ Campus: 1, CGPA: 1 });
 university.students.createIndex({ Status: 1, Program: 1 });
 university.enrollments.createIndex({ SID: 1, Semester: 1 });
 university.enrollments.createIndex({ CID: 1 });
+university.courses.createIndex({ CID: 1 }); // Q2's $lookup matches courses on CID
 university.faculty_public.createIndex({ Campus: 1, Dept: 1 });
 
 print("Seeded distributed university database:");
