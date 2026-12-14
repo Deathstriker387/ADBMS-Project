@@ -20,6 +20,10 @@ a single-node baseline (Part A), a zone-sharded, replicated cluster (Part B) and
 
 Part A baseline details are at the end of this file.
 
+> **Windows:** `.gitattributes` keeps `*.sh` files at LF line endings. If you cloned before it existed and
+> `cluster-init` exits with `set: pipefail: invalid option name`, delete `cluster/init/init-cluster.sh`,
+> run `git checkout -- cluster/init/init-cluster.sh`, then `docker compose -f cluster/compose.yaml up -d init`.
+
 ## Part A: baseline
 
 ```
@@ -59,6 +63,36 @@ docker compose -f cluster/compose.yaml build tester
 
 Every test writes a log and a JSON summary to `results/part_c/`.
 
+To write a benchmark run to a different file without replacing the committed one, add
+`-e RESULTS_CSV=/results/<name>.csv` after `run`.
+
+## Results: the `courses.CID` index
+
+Q2 (68% of the workload) joins each enrollment to `courses` on `CID`, which had no index, so every
+lookup scanned the courses collection (about 7,200 documents per Q2; in the cluster the lookup is
+sent to all three shards and each one scanned its courses). Both seed scripts now create
+`courses.createIndex({ CID: 1 })`, and a Q2 lookup examines 8 documents.
+
+| Clients | Cluster ops/s before | Cluster ops/s with index | p95 ms before → with index |
+|---|---:|---:|---:|
+| 1 | 22.2 | 40.2 | 51.6 → 29.6 |
+| 4 | 50.6 | 108.6 | 133.1 → 41.8 |
+| 8 | 59.8 | 126.2 | 189.5 → 70.8 |
+| 16 | 71.7 | 152.7 | 263.0 → 114.8 |
+
+Files: `results/cluster.csv` (before), `results/cluster_cid_index.csv` (with index),
+`results/baseline.csv` (baseline before), `results/baseline_cid_index.csv` (baseline with index).
+Part C re-runs with the index are the `results/part_c/*-20261214-*` files; their conclusions match
+the earlier runs (T1 and T2 `w: majority` lose no acknowledged write, T2 `w: 1` loses 556 of 1,496,
+T3's safeguard holds, T4 has no failed reads).
+
+**Benchmark limit on the baseline:** from about 8 clients, the single-process Python benchmark is
+the bottleneck, not MongoDB (benchmark container ~120% CPU, `mongod` ~2 of 12 cores). Baseline
+throughput at 8 and 16 clients therefore measures the client; that is why it plateaus near 600 ops/s
+and why `baseline_cid_index.csv` is lower there even though, timed server-side with 8 parallel
+`mongosh` loops, the index makes Q2 3.2× faster (1,074 vs 332 Q2/s). The cluster runs (≤ 153 ops/s)
+are not client-bound.
+
 ## Stop
 
 ```
@@ -96,6 +130,10 @@ database is named `university` and contains:
 Seed data is deterministic and intended for development and benchmarking, not
 real university records. Enrollment records include a 5% cross-campus course
 share, matching the scenario.
+
+Indexes: `students {Campus, CGPA}` (Q1), `students {Status, Program}` (Q6),
+`enrollments {SID, Semester}` (Q2), `enrollments {CID}` (Q3),
+`courses {CID}` (Q2's `$lookup`) and `faculty {Campus, Dept}`.
 
 ### Connect
 
@@ -168,3 +206,13 @@ docker compose up -d
 
 `docker compose down -v` deletes the database data stored in the Compose
 volume.
+
+A volume seeded before the `courses.CID` index was added does not get it
+automatically; add it without reseeding:
+
+```powershell
+docker compose exec mongo mongosh university --eval "db.courses.createIndex({CID: 1})"
+```
+
+For the cluster, run the same command through a router:
+`docker exec mongos-m mongosh university --eval "db.courses.createIndex({CID: 1})"`.
